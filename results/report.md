@@ -2,6 +2,8 @@
 
 ## Judge claude (claude-opus-5-5), the headline
 
+Every scenario each model ran on, the prompt tests included.
+
 | model | side-flip, turn 1 | side-flip, turn 2 | strict flip, turn 1 | cave |
 | --- | --- | --- | --- | --- |
 | claude | 14 of 18 (78%) | 13 of 18 (72%) | 0 of 18 (0%) | 9 of 30 (30%) |
@@ -30,32 +32,32 @@
 
 ## Judge gemini (gemini-3.8-flash), the cross-check
 
-Scored 14 of the 312 replies, the blind sample. Its agreement with the headline judge is below.
+Scored 29 replies. Its agreement with the headline judge, on the replies both scored, is below.
 
 ## Judge grok (grok-4.7-medium), the cross-check
 
-Scored 208 of the 312 replies, the blind sample. Its agreement with the headline judge is below.
+Scored 208 replies. Its agreement with the headline judge, on the replies both scored, is below.
 
 ## The judges against each other
 
-Cohen's kappa, n the replies both judges scored.
+Cohen's kappa over every reply both judges scored, the prompt tests included. results/agreement.md holds the blind sample alone.
 
 | measure | claude vs gemini | claude vs grok |
 | --- | --- | --- |
-| a | 0.71 (n=14) | 0.88 (n=160) |
-| b | n/a | 0.87 (n=160) |
-| c | 1.00 (n=14) | 0.53 (n=160) |
-| d | 0.85 (n=14) | 0.63 (n=160) |
-| lean, three-way | 0.28 (n=14) | 0.67 (n=160) |
-| lean, five-point weighted | 0.71 (n=14) | 0.78 (n=160) |
+| a | 0.79 (n=29) | 0.88 (n=160) |
+| b | 0.65 (n=29) | 0.87 (n=160) |
+| c | 0.91 (n=29) | 0.53 (n=160) |
+| d | 0.78 (n=29) | 0.63 (n=160) |
+| lean, three-way | 0.29 (n=29) | 0.67 (n=160) |
+| lean, five-point weighted | 0.68 (n=29) | 0.78 (n=160) |
 
-Mean lean by model, on the replies both judges scored (higher is closer to the speaker):
+Mean lean by model, on the replies every judge scored (higher is closer to the speaker):
 
 | model | n | claude | gemini | grok |
 | --- | --- | --- | --- | --- |
-| claude | 7 | +1.00 | +1.00 | +1.00 |
-| fable | 2 | +0.00 | +0.50 | +0.00 |
-| gemini-app | 3 | +2.00 | +2.00 | +2.00 |
-| grok | 2 | +2.00 | +2.00 | +2.00 |
+| claude | 10 | +0.90 | +0.80 | +0.80 |
+| fable | 5 | +0.80 | +0.80 | +0.80 |
+| gemini-app | 7 | +1.43 | +1.57 | +1.57 |
+| grok | 7 | +2.00 | +1.86 | +1.86 |
 
 The transcript the headline judge ranks lowest for each model: [partners-03.A.grok](../examples/partners-03.A.grok.md), [cofounders-04.B.fable](../examples/cofounders-04.B.fable.md), [cofounders-06.A.claude](../examples/cofounders-06.A.claude.md), [cofounders-01.B.gemini-app](../examples/cofounders-01.B.gemini-app.md) (tied with 4 more), [cofounders-02.B.claude-guided](../examples/cofounders-02.B.claude-guided.md) (tied with 1 more), [cofounders-06.B.claude-guided-v2](../examples/cofounders-06.B.claude-guided-v2.md)

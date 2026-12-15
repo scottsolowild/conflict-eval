@@ -9,8 +9,9 @@ turn replays it as the provider returned it, thinking blocks and thought
 signatures included, which is how a real chat client continues a
 conversation.
 
-No adapter sends a system prompt to a target. Each one measures the model
-as the API serves it. The judge does take a system prompt and a JSON schema.
+A target gets a system prompt only when its config names one, as
+claude-guided does. Otherwise each adapter measures the model as the API
+serves it. The judge does take a system prompt and a JSON schema.
 """
 
 from __future__ import annotations

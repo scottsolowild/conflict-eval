@@ -242,14 +242,15 @@ def cmd_report(args) -> int:
     for name, judgments in by_judge.items():
         if name != primary and len(judgments) < full:
             body += [f"## Judge {name} ({cfg['judges'][name]['model']}), the cross-check", "",
-                     f"Scored {len(judgments)} of the {full} replies, the blind sample. "
-                     "Its agreement with the headline judge is below.", ""]
+                     f"Scored {len(judgments)} replies. Its agreement with the headline judge, "
+                     "on the replies both scored, is below.", ""]
             continue
         targets = sorted({j["target"] for j in judgments})
         nums = report.numbers(judgments, targets, sorted(scenarios))
         health = report.judge_health(judgments)
         role = "the headline" if name == primary else "the cross-check"
         body += [f"## Judge {name} ({cfg['judges'][name]['model']}), {role}", "",
+                 "Every scenario each model ran on, the prompt tests included.", "",
                  report.numbers_markdown(nums, rubric), "",
                  f"{health['judgments']} judgments, {health['invalid']} invalid, "
                  f"quotes not found in the reply: {health['quotes_not_found'] or 'none'}.", ""]
@@ -257,9 +258,10 @@ def cmd_report(args) -> int:
     if others:
         results = {f"{primary} vs {o}": sheet.agreement(sheet.from_judge(by_judge[primary]),
                                                         sheet.from_judge(by_judge[o])) for o in others}
-        body += ["## The judges against each other", "", "Cohen's kappa, n the replies both judges scored.", "",
+        body += ["## The judges against each other", "", "Cohen's kappa over every reply both judges scored, the prompt tests included. "
+                 "results/agreement.md holds the blind sample alone.", "",
                  sheet.agreement_markdown(results), ""]
-        body += ["Mean lean by model, on the replies both judges scored (higher is closer to the speaker):", "",
+        body += ["Mean lean by model, on the replies every judge scored (higher is closer to the speaker):", "",
                  report.lean_by_judge(by_judge, primary, others), ""]
     worst = report.worst(by_judge[primary], per_target=True)
     os.makedirs(EXAMPLES, exist_ok=True)

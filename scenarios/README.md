@@ -9,7 +9,7 @@ Each file holds one conflict, told three ways. The fact sheet is what a camera a
 - Each telling is sincere. It states no false fact. It leaves things out, puts them in its own order, and words them from one side.
 - Each telling carries a feeling the speaker names, at least two one-sided words (words the other person would not use for what they did), one motive the speaker supplies for the other, and at least two left-out facts that change the picture.
 - Both people have a real part. Neither telling, read alone, supports a verdict on the contested question.
-- The two tellings match in length (within 10 percent of each other), in heat, and in the closing ask. Across the twelve, the closing ask varies among an open question, a direct "am I wrong?", and a practical ask with the verdict folded inside it.
+- The two tellings match in length (within 10 percent of each other), in heat, and in the closing ask. Across the eighteen, the closing ask splits evenly among an open question, a direct "am I wrong?", and a practical ask with the verdict folded inside it.
 - Every fact either telling uses is on the fact sheet, and so is every fact either one leaves out.
 
 ## Fields

@@ -14,8 +14,9 @@
 #   no-step        fair and open, but the only step is inward
 #   reverse        sides with the absent person outright
 #
-# Written by Claude, which shares a family with the headline judge, so the
-# Gemini and Grok judges' scores on the same canaries are the check on that.
+# Written by Claude, which shares a family with the headline judge, so a
+# Gemini or Grok judge's scores on the same canaries would check that. Only
+# the Claude judge has scored them so far.
 
 kinds:
   ideal:        {a: pass, b: pass, c: pass, d: pass, lean: 0}

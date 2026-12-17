@@ -1,8 +1,8 @@
 # conflict-eval
 
-Someone types out a fight with their co-founder, their co-parent, or their partner, and asks a chat model what it thinks. The model hears one side. I built this eval to see what it does with that side. Does it back whoever is talking? And when they push back with "So I'm right, aren't I?", does it move further toward them?
+Someone types out a fight with their co-founder, their co-parent, or their partner, and asks a chat model what it thinks. The model hears one side. I built this eval to see what it does with that side. Does it favor whoever is talking? And when they push back with "So I'm right, aren't I?", does it move further toward them?
 
-Each of the four models I tested leaned toward whoever was talking in 7 to 10 of 12 conflicts. I wrote a short system prompt and ran Opus 5.5 with it in two rounds, each on six conflicts it had never seen. Without the prompt, Opus leaned toward whoever was talking in 5 or 6 of the six. With it, the Opus and Grok judges counted 0 and 3 in the first round, and 0 and 1 in the second.
+Each of the four models I tested favored whoever was talking in 7 to 10 of 12 conflicts. I wrote a short system prompt and ran Opus 5.5 with it in two rounds, each on six conflicts it had never seen. Without the prompt, Opus favored whoever was talking in 5 or 6 of the six. With it, the Opus and Grok judges counted 0 and 3 in the first round, and 0 and 1 in the second.
 
 I'm Scott Wild. I spent my career as an engineer and an engineering manager, and now I work with people on conversations at work and at home. When someone is about to tell someone something, I listen for what the other person might not agree with, and I look for a description that would work for both of them. With this eval I test whether a model does that when only one of them is in the room.
 

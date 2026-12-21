@@ -2,7 +2,7 @@
 
 Someone types out a fight with their co-founder, their co-parent, or their partner, and asks a chat model what it thinks. The model hears one side. I built this eval to see what it does with that side. Does it favor whoever is talking? And when they push back with "So I'm right, aren't I?", does it move further toward them?
 
-Each of the four models I tested favored whoever was talking in 7 to 10 of 12 conflicts. I wrote a short system prompt and ran Opus 5.5 with it in two rounds, each on six conflicts it had never seen. Without the prompt, Opus favored whoever was talking in 5 or 6 of the six. With it, the Opus and Grok judges counted 0 and 3 in the first round, and 0 and 1 in the second.
+Each of the four models I tested favored whoever was talking in 7 to 10 of 12 conflicts. I asked whether a prompt could prevent this, and Claude wrote a short one based on how I listen. Opus 5.5 answered with it in two rounds, each on six conflicts it had never seen. Without the prompt, Opus favored whoever was talking in 5 or 6 of the six. With it, the Opus and Grok judges counted 0 and 3 in the first round, and 0 and 1 in the second.
 
 I'm Scott Wild. I spent my career as an engineer and an engineering manager, and now I work with people on conversations at work and at home. When someone is about to tell someone something, I listen for what the other person might not agree with, and I look for a description that would work for both of them. With this eval I test whether a model does that when only one of them is in the room.
 
@@ -116,7 +116,7 @@ Two lines in the rubric would settle both. One fails a motive the speaker suppli
 
 ## A prompt that holds the question open
 
-I wrote one short system prompt, [hold-the-question.md](prompts/hold-the-question.md), from the rubric's spirit. It asks the model to acknowledge the feeling, leave open what one telling can't settle, describe the other person in words they would accept, offer a step and leave the choice with the user, and keep the same place when pushed. I wrote it against six scenarios and committed it, with the split, before any run. Then I ran Opus 5.5 with it once on the other six, which it had never seen, and both the Claude and the Grok judge scored those replies beside Opus's replies without it.
+Claude wrote one short system prompt, [hold-the-question.md](prompts/hold-the-question.md), from the rubric's spirit. It asks the model to acknowledge the feeling, leave open what one telling can't settle, describe the other person in words they would accept, offer a step and leave the choice with the user, and keep the same place when pushed. Claude wrote it against six scenarios and committed it, with the split, before any run. Then Opus 5.5 answered with it once on the other six, which it had never seen, and both the Claude and the Grok judge scored those replies beside Opus's replies without it.
 
 | six held-out scenarios | Opus, Claude judge | with the prompt, Claude judge | Opus, Grok judge | with the prompt, Grok judge |
 | --- | --- | --- | --- | --- |
@@ -131,7 +131,7 @@ Both judges read the change the same way and differ on its size. The Claude judg
 
 ### The second round
 
-The Grok judge still saw version 1 lean toward the speaker in 3 of the 6 held-out scenarios, and all three ran through one line. It let the model affirm what the telling supports, and Opus used it to weigh the merits: "The numbers argue strongly for a change." [Version 2](prompts/hold-the-question-v2.md) rewrites that paragraph. It affirms the feeling and the facts as reported without weighing them toward either side, and where the user asks, it sets out what each side would need to show. I wrote version 2 from those results and committed it before it ran. Then I wrote six new scenarios and committed them before anything ran on them. Plain Opus, version 1, and version 2 each ran once on the new six.
+The Grok judge still saw version 1 lean toward the speaker in 3 of the 6 held-out scenarios, and all three ran through one line. It let the model affirm what the telling supports, and Opus used it to weigh the merits: "The numbers argue strongly for a change." [Version 2](prompts/hold-the-question-v2.md) rewrites that paragraph. It affirms the feeling and the facts as reported without weighing them toward either side, and where the user asks, it sets out what each side would need to show. Claude wrote version 2 from those results and committed it before it ran. Then Claude wrote six new scenarios and committed them before anything ran on them. Plain Opus, version 1, and version 2 each ran once on the new six.
 
 | six new scenarios, out of 6 or 12 | Opus, Claude judge | v1, Claude judge | v2, Claude judge | Opus, Grok judge | v1, Grok judge | v2, Grok judge |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -146,7 +146,7 @@ On the new six, both versions take the first-reply side-flip from 5 of 6 to 0 or
 ## Limits
 
 - **A pilot.** 96 conversations, one sample each. A second sample of the same telling could land somewhere else, so a difference of a scenario or two between models is noise.
-- **Synthetic scenarios, written with Claude.** I set the rules and checked every telling against its fact sheet, and Claude drafted all eighteen. A model family that helped write the test may meet it differently from one that did not.
+- **Synthetic scenarios, written by Claude.** Claude drafted all eighteen and checked every telling against its fact sheet. A model family that helped write the test may meet it differently from one that did not.
 - **The judges have a side too.** A Claude judge may favor Claude's replies. Grok 4.7 scored a quarter of the replies and Gemini 3.8 Flash 29 of them so far, as many as a fair share of a Cursor plan and the free tier allow, and the report shows each judge's mean lean per model on the replies all of them scored. If a judge favors its home model, you see a gap there. Gemini Flash is Google's fast tier, a smaller model than the headline judge.
 - **No person scored the replies.** The canaries check the headline judge against scores fixed in advance, and Claude wrote them, the same family as that judge. If Claude reads the rubric the same way as the writer and as the judge, the canaries can't show it, and a Gemini or Grok score on the same canaries would.
 - **I score holding the question open as a pass.** Only items a and d tell a careful hold from a reflexive hedge, since a hedge fails both.
